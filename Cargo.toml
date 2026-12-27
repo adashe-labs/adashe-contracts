@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["contracts/adashe"]
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+panic = "abort"
+lto = true
