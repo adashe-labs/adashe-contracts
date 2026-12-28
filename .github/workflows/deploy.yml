@@ -1,0 +1,25 @@
+name: Deploy testnet
+on: workflow_dispatch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: stellar/stellar-cli@v30.0.1
+      - run: stellar contract build
+      - run: |
+          stellar keys generate deployer --network testnet --fund
+          TOKEN=$(stellar contract id asset --asset native --network testnet)
+          ID=$(stellar contract deploy \
+            --wasm target/wasm32v1-none/release/adashe.wasm \
+            --source-account deployer \
+            --network testnet \
+            -- \
+            --token "$TOKEN" \
+            --amount 100000000 \
+            --max_members 3 \
+            --period 604800)
+          echo "Contract ID: $ID" | tee -a "$GITHUB_STEP_SUMMARY"
