@@ -4,6 +4,14 @@ Rotating savings groups (Adashe/ROSCA) built with Soroban smart contracts on Ste
 
 > **Status:** early development. Testnet only. Not audited.
 
+## Testnet deployment
+
+Contract ID: `CC3FRWTLQ32C4DYUXVEL3RICCPEJXEUXT5FTQQHVV7G5OZ5MI7BJA6ZI`
+
+Demo group: 3 members, 10 XLM per round, 7-day period.
+
+[View on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CC3FRWTLQ32C4DYUXVEL3RICCPEJXEUXT5FTQQHVV7G5OZ5MI7BJA6ZI)
+
 ## How it works
 
 1. A group is deployed with a token, contribution amount, size (2-20) and round period in seconds.
